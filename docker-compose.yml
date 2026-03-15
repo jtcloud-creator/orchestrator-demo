@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  orchestrator:
+    build: .
+    env_file: .env
+    command: python orchestrator.py
+    volumes:
+      - ./state:/var/orchestrator
+    network_mode: bridge
+  worker1:
+    build: .
+    env_file: .env
+    command: python worker.py
+    environment:
+      - PORT=8001
+      - NAME=worker1
+  worker2:
+    build: .
+    env_file: .env
+    command: python worker.py
+    environment:
+      - PORT=8002
+      - NAME=worker2
+  worker3:
+    build: .
+    env_file: .env
+    command: python worker.py
+    environment:
+      - PORT=8003
+      - NAME=worker3
